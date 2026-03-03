@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">📊 Dashboard</h2>
+
+<div class="row">
+
+    <!-- Total Students -->
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Students</h5>
+                <h2>{{ total }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Average Marks -->
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <h5 class="card-title">Average Marks</h5>
+                <h2>
+                    {% if avg %}
+                        {{ avg|round(2) }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topper -->
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-warning">
+            <div class="card-body text-center">
+                <h5 class="card-title">🏆 Topper</h5>
+                <h5>
+                    {% if topper and topper[0] %}
+                        {{ topper[0] }} ({{ topper[1] }})
+                    {% else %}
+                        No Data
+                    {% endif %}
+                </h5>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr class="my-4">
+
+<div class="text-center">
+    <a href="/add" class="btn btn-primary btn-lg me-3">➕ Add Student</a>
+    <a href="/view" class="btn btn-dark btn-lg">📋 View Students</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">✏️ Edit Student</h2>
+
+<div class="card p-4">
+    <form method="POST">
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Student Name</label>
+                <input type="text" name="name" 
+                       value="{{ student.name }}" 
+                       class="form-control" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Roll Number</label>
+                <input type="text" name="roll" 
+                       value="{{ student.roll }}" 
+                       class="form-control" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Class</label>
+                <input type="text" name="student_class" 
+                       value="{{ student.student_class }}" 
+                       class="form-control" required>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Marks</label>
+                <input type="number" name="marks" 
+                       value="{{ student.marks }}" 
+                       min="0" max="100"
+                       class="form-control" required>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Attendance (%)</label>
+                <input type="number" name="attendance" 
+                       value="{{ student.attendance }}" 
+                       min="0" max="100"
+                       class="form-control" required>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-success btn-lg me-2">
+                Update Student
+            </button>
+
+            <a href="/view" class="btn btn-secondary btn-lg">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

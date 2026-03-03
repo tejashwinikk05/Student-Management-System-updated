@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">➕ Add New Student</h2>
+
+<div class="card p-4">
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Student Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Roll Number</label>
+                <input type="text" name="roll" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Class</label>
+                <input type="text" name="student_class" class="form-control" required>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Marks</label>
+                <input type="number" name="marks" class="form-control" min="0" max="100" required>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Attendance (%)</label>
+                <input type="number" name="attendance" class="form-control" min="0" max="100" required>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Upload Photo</label>
+            <input type="file" name="photo" class="form-control">
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success btn-lg me-2">Save Student</button>
+            <a href="/dashboard" class="btn btn-secondary btn-lg">Cancel</a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}
