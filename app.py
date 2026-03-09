@@ -55,6 +55,51 @@ def login():
             flash("Invalid Credentials")
 
     return render_template("login.html")
+# ---------------- STUDENT LOGIN ----------------
+@app.route("/student-login", methods=["GET","POST"])
+def student_login():
+    if request.method == "POST":
+        roll = request.form["roll"]
+        name = request.form["name"]
+
+        conn = get_db()
+        student = conn.execute(
+            "SELECT * FROM students WHERE roll=? AND name=?",
+            (roll, name)
+        ).fetchone()
+        conn.close()
+
+        if student:
+            session["student"] = student["id"]
+            return redirect("/student-dashboard")
+        else:
+            flash("Invalid Student Login")
+            return redirect("/student-login")
+
+    return render_template("student_login.html")
+
+
+# ---------------- STUDENT DASHBOARD ----------------
+@app.route("/student-dashboard")
+def student_dashboard():
+
+    if "student" not in session:
+        return redirect("/student-login")
+
+    conn = get_db()
+
+    student = conn.execute(
+        "SELECT * FROM students WHERE id=?",
+        (session["student"],)
+    ).fetchone()
+
+    conn.close()
+
+    return render_template(
+        "student_dashboard.html",
+        student=student,
+        calculate_grade=calculate_grade
+    )
 
 # ---------------- DASHBOARD ----------------
 @app.route("/dashboard")
